@@ -47,4 +47,18 @@ export class OrdersService {
   }
 
   // NOTE: You will add more methods here in the implementation tasks.
+  
+  // here i have implemented the  summary method , although we can optimize it in single loop using hashmaps
+
+  getGarmentStatusSummary():{[status:string]:number}{
+    const summary:{[status:string]:number}={};
+
+    for(const order of this.findAll()){
+      for(const garment of order.garments){
+        const status=garment.status;
+        summary[status]=(summary[status]||0)+1;
+      }
+    }
+    return summary;
+  }
 }
